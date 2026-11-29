@@ -8,4 +8,18 @@ public class QuitGame : MonoBehaviour
         SceneManager.LoadScene("TitleScene");
         Time.timeScale = 1f;
     }
+
+    void Awake()
+    {
+        int numAudioManagers = FindObjectsOfType<AudioManager>().Length;
+        if (numAudioManagers > 1)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            DontDestroyOnLoad(gameObject);
+        }
+    }
+
 }
