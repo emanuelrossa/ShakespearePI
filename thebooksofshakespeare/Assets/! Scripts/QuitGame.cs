@@ -9,17 +9,4 @@ public class QuitGame : MonoBehaviour
         Time.timeScale = 1f;
     }
 
-    void Awake()
-    {
-        int numAudioManagers = FindObjectsOfType<AudioManager>().Length;
-        if (numAudioManagers > 1)
-        {
-            Destroy(gameObject);
-        }
-        else
-        {
-            DontDestroyOnLoad(gameObject);
-        }
-    }
-
 }
